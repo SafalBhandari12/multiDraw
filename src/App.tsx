@@ -106,21 +106,23 @@ export default function App() {
 
   // Dynamic colors based on theme
   const colors = {
-    bg: isDarkMode ? "#1a1a1a" : "#fafafa",
-    sidebarBg: isDarkMode ? "#262626" : "#ffffff",
-    buttonBg: isDarkMode ? "#3a3a3a" : "#6b7280",
-    buttonBgHover: isDarkMode ? "#4a4a4a" : "#4b5563",
-    textColor: isDarkMode ? "#e5e7eb" : "#1f2937",
-    border: isDarkMode ? "#404040" : "#e5e7eb",
-    selectedBg: isDarkMode ? "#374151" : "#f3f4f6",
+    bg: isDarkMode ? "#171717" : "#f7f6f3",
+    sidebarBg: isDarkMode ? "#212121" : "#fcfbf8",
+    buttonBg: isDarkMode ? "#8b6a43" : "#6e5436",
+    buttonBgHover: isDarkMode ? "#a17a4d" : "#584329",
+    textColor: isDarkMode ? "#ece7de" : "#2f2720",
+    border: isDarkMode ? "#3a342e" : "#ddd6cb",
+    selectedBg: isDarkMode ? "#342b22" : "#efe6d8",
+    controlBg: isDarkMode ? "#1d1d1d" : "#f2eee8",
+    controlHover: isDarkMode ? "#2a2a2a" : "#e9e2d8",
     inputBg: isDarkMode ? "#3a3a3a" : "#ffffff",
-    inputText: isDarkMode ? "#e5e7eb" : "#1f2937",
+    inputText: isDarkMode ? "#ece7de" : "#2f2720",
     modalBg: isDarkMode ? "#2d2d2d" : "#ffffff",
-    modalText: isDarkMode ? "#e5e7eb" : "#1f2937",
-    modalTextSecondary: isDarkMode ? "#9ca3af" : "#6b7280",
+    modalText: isDarkMode ? "#ece7de" : "#2f2720",
+    modalTextSecondary: isDarkMode ? "#b9b0a5" : "#7a6c5d",
     cancelBg: isDarkMode ? "#3a3a3a" : "#e5e7eb",
     cancelBorder: isDarkMode ? "#4a4a4a" : "#d1d5db",
-    cancelText: isDarkMode ? "#e5e7eb" : "#1f2937",
+    cancelText: isDarkMode ? "#ece7de" : "#2f2720",
   };
 
   return (
@@ -136,14 +138,20 @@ export default function App() {
       {/* Collapse Button - Always Visible */}
       <button
         onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-        className="w-10 flex items-center justify-center font-bold cursor-pointer transition-colors duration-200 hover:opacity-80"
+        className="w-10 flex items-center justify-center font-bold cursor-pointer transition-colors duration-200"
         style={{
           padding: 0,
           border: "none",
-          background: colors.buttonBg,
+          background: colors.controlBg,
           color: colors.textColor,
           borderRight: `1px solid ${colors.border}`,
         }}
+        onMouseEnter={(e) =>
+          (e.currentTarget.style.backgroundColor = colors.controlHover)
+        }
+        onMouseLeave={(e) =>
+          (e.currentTarget.style.backgroundColor = colors.controlBg)
+        }
       >
         {sidebarCollapsed ? (
           <ChevronRight size={20} />
@@ -156,32 +164,24 @@ export default function App() {
       <div
         className="flex flex-col transition-all duration-300"
         style={{
-          width: sidebarCollapsed ? 0 : 250,
+          width: sidebarCollapsed ? 0 : 272,
           borderRight: `1px solid ${colors.border}`,
           overflow: "hidden",
           backgroundColor: colors.sidebarBg,
         }}
       >
-        {/* Header */}
-        <div
-          className="px-5 py-4 border-b"
-          style={{ borderColor: colors.border }}
-        >
-          <h2
-            className="text-base font-semibold"
-            style={{ color: colors.textColor, letterSpacing: "0.5px" }}
-          >
-            PROJECTS
-          </h2>
-        </div>
-
         {/* Add Project Button */}
         <button
           onClick={addProject}
-          className="mx-4 mt-4 mb-3 px-4 py-2 text-white font-medium rounded-md flex items-center justify-center gap-2 transition-colors duration-150"
+          className="text-white font-medium rounded-md flex items-center justify-center gap-2 transition-colors duration-150"
           style={{
+            margin: "16px 14px 14px",
+            padding: "10px 14px",
             backgroundColor: colors.buttonBg,
             color: "white",
+            boxShadow: isDarkMode
+              ? "inset 0 1px 0 rgba(255,255,255,0.05)"
+              : "inset 0 1px 0 rgba(255,255,255,0.28)",
           }}
           onMouseEnter={(e) =>
             (e.currentTarget.style.backgroundColor = colors.buttonBgHover)
@@ -199,6 +199,9 @@ export default function App() {
           className="flex-1 overflow-y-auto"
           style={
             {
+              paddingLeft: 10,
+              paddingRight: 10,
+              paddingBottom: 12,
               scrollbarWidth: "none",
               msOverflowStyle: "none",
             } as React.CSSProperties & {
@@ -224,8 +227,10 @@ export default function App() {
             projects.map((p) => (
               <div
                 key={p.id}
-                className="mx-3 mb-2 rounded px-4 py-2 flex items-center justify-between transition-all duration-150 cursor-pointer"
+                className="rounded-md flex items-center justify-between transition-all duration-150"
                 style={{
+                  marginBottom: 8,
+                  padding: "10px 12px",
                   backgroundColor:
                     currentProject === p.id ? colors.selectedBg : "transparent",
                   border: `1px solid ${colors.border}`,
@@ -255,7 +260,7 @@ export default function App() {
                 ) : (
                   <div
                     onClick={() => setCurrentProject(p.id)}
-                    className="flex-1 cursor-pointer text-sm font-medium truncate"
+                    className="flex-1 cursor-pointer text-[13px] font-medium truncate"
                     style={{ color: colors.textColor }}
                   >
                     {p.name}
@@ -283,7 +288,7 @@ export default function App() {
                     <button
                       onClick={() => confirmDelete(p.id)}
                       className="p-1 rounded transition-opacity duration-150 hover:opacity-70"
-                      style={{ color: isDarkMode ? "#fca5a5" : "#dc2626" }}
+                      style={{ color: isDarkMode ? "#d8a9a1" : "#9e3d30" }}
                       title="Delete"
                     >
                       <Trash2 size={14} />
@@ -527,7 +532,7 @@ export default function App() {
               onClick={() => setShowErrorModal(false)}
               style={{
                 padding: "8px 16px",
-                background: "#3B82F6",
+                background: colors.buttonBg,
                 color: "white",
                 border: "none",
                 borderRadius: 4,
